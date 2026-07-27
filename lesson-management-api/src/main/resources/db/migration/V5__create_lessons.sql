@@ -1,0 +1,10 @@
+CREATE TABLE lesson (
+    id BIGSERIAL PRIMARY KEY,
+    chapter_id BIGINT NOT NULL REFERENCES chapter(id) ON DELETE CASCADE,
+    date VARCHAR(20) NOT NULL,
+    start_time VARCHAR(20) NOT NULL,
+    end_time VARCHAR(20) NOT NULL,
+    topic VARCHAR(255) NOT NULL,
+    notes TEXT DEFAULT '',
+    status VARCHAR(50) NOT NULL DEFAULT 'SCHEDULED'
+);
